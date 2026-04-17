@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Models\Team;
 
 class Tournament extends Model
 {
@@ -14,4 +15,11 @@ class Tournament extends Model
     {
         return $this->belongsTo(Game::class);
     }
+    public function teams()
+    {
+        return $this->belongsToMany(Team::class, 'tournament_teams')
+                    ->withTimestamps()
+                    ->withPivot('status'); 
+    }
+
 }
